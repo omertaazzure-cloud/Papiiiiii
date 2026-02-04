@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: black;
+      color: white;
+      font-family: 'Comic Sans MS', cursive;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1, h2 {
+      margin: 10px;
+    }
+
+    .top {
+      font-size: 22px;
+      margin-top: 20px;
+    }
+
+    .bottom {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      font-size: 20px;
+    }
+
+    .card {
+      margin-top: 60px;
+    }
+
+    button {
+      padding: 15px 25px;
+      font-size: 18px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    .yes {
+      background: pink;
+    }
+
+    .no {
+      background: lightgray;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 20px;
+      animation: float 6s infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-100vh); opacity: 0; }
+    }
+
+    /* Nezuko */
+    .nezuko {
+      position: absolute;
+      right: 20px;
+      bottom: 120px;
+      width: 150px;
+      transition: transform 0.3s;
+    }
+
+    .dance {
+      animation: dance 0.5s infinite alternate;
+    }
+
+    @keyframes dance {
+      0% { transform: rotate(-5deg); }
+      100% { transform: rotate(5deg); }
+    }
+
+    /* Pink troll */
+    .troll {
+      font-size: 30px;
+      color: hotpink;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top">
+    From Cera <span class="troll">🧌</span>
+  </div>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <button class="yes" onclick="yesClicked()">YES 💕</button>
+    <button class="no" onclick="alert('Aww come on 😭')">NO 💔</button>
+  </div>
+
+  <div class="bottom">
+    To Lemuel 💌
+  </div>
+
+  <!-- Nezuko image -->
+  <img
+    src="https://i.imgur.com/3ZQ3ZzN.png"
+    alt="Nezuko"
+    class="nezuko"
+    id="nezuko"
+  />
+
+  <script>
+    function yesClicked() {
+      document.getElementById("nezuko").classList.add("dance");
+      alert("YAY!!! 💖💖💖");
+    }
+
+    // Create floating hearts
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }, 300);
+  </script>
+
+</body>
+</html>
